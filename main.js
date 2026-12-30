@@ -14,7 +14,8 @@ const galaxy = new THREE.Mesh(
     fragmentShader: document.getElementById('fragmentShader').textContent,
     uniforms: {
       uTime: { value: 0 },
-      uRes: { value: new THREE.Vector2(window.innerWidth, window.innerHeight) }
+      uRes: { value: new THREE.Vector2(window.innerWidth, window.innerHeight) },
+      uOffset: { value: new THREE.Vector2() }
     }
   })
 )
@@ -74,10 +75,18 @@ function addObject(file, u, x, y, size){
   obj.scale.set(size, size, 1)
   space.add(obj)
 }
+addObject('img/orion.jpg', 0.0, 5, 0, 9)
 addObject('img/orion.jpg', 0.33, 5, 0, 9)
+addObject('img/orion.jpg', 0.66, 5, 0, 9)
+addObject('img/orion.jpg', 1, 5, 0, 9)
 
 let progress = 0;
 renderer.autoClear = false;
+//Different pages
+const aboutMe = document.getElementById("aboutMe");
+const projects = document.getElementById("projects");
+const connect = document.getElementById("connect");
+const blog = document.getElementById("blog");
 
 function animate() {
   requestAnimationFrame(animate)
@@ -85,6 +94,21 @@ function animate() {
   const target = maxHeight > 0 ? window.scrollY / maxHeight : 0
   progress += (target - progress) * 0.05
   moveCam(THREE.MathUtils.clamp(progress, 0, 1));
+
+  //Parallax effect for background galaxy
+  const now = path.getTangentAt(THREE.MathUtils.clamp(progress, 0, 1))
+  const start = path.getTangentAt(0)
+  galaxy.material.uniforms.uOffset.value.set(
+    Math.atan2(now.x, -now.z) - Math.atan2(start.x, -start.z),
+    Math.asin(now.y) - Math.asin(start.y)
+  )
+
+  //Toggle labels
+  aboutMe.classList.toggle("show", Math.abs(progress - aboutMe.dataset.u) < 0.02);
+  projects.classList.toggle("show", Math.abs(progress - projects.dataset.u) < 0.02);
+  connect.classList.toggle("show", Math.abs(progress - connect.dataset.u) < 0.02);
+  blog.classList.toggle("show", Math.abs(progress - blog.dataset.u) < 0.02);
+  
 
   renderer.clear()
   renderer.render(scene, camera)

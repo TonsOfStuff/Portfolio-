@@ -26,6 +26,7 @@
         precision highp float;
         uniform vec2 uRes;
         uniform float uTime;
+        uniform vec2 uOffset;
 
         mat2 rotate(float a) { //Rotation matrix that will tilt the inclination
             float s = sin(a);
@@ -76,7 +77,9 @@
         }
 
         void main() {
-            vec2 uv = (2. * gl_FragCoord.xy - uRes) / uRes.y;    
+            vec2 uv = (2. * gl_FragCoord.xy - uRes) / uRes.y;
+            uv += uOffset;
+            uv *= 1.2;
             vec2 rotatedUV = rotate(0.45) * uv;
 
             vec2 warp = vec2(fbm(rotatedUV * 3. + 1.7), fbm(rotatedUV * 3. + 9.2)) - .5;
@@ -127,5 +130,21 @@
     <body>
         <div id="threeJSScene"></div>
         <div style="height: 400vh"></div>
+        <div id="aboutMe" data-u="0">
+            <h1>Hi, I'm Jerry Du</h1>
+            <p>Stuff</p>
+        </div>
+        <div id="projects" data-u="0.33">
+            <h2>About Me</h2>
+            <p>Stuff</p>
+        </div>
+        <div id="connect" data-u="0.66">
+            <h2>Connect With Me</h2>
+            <p>Stuff</p>
+        </div>
+        <div id="blog" data-u="1">
+            <h2>My yaps</h2>
+            <p>Stuff</p>
+        </div>
     </body>
 </html>
