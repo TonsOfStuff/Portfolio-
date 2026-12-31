@@ -1,3 +1,11 @@
+const objectDesc = {
+  "0.33": "This is the Orion Nebula. A diffuse nebula part of the Orion Constellation. It's located just south of the Orion Belt and is actually visible to the naked eye under the right lighting conditions. Stellar winds from large, young, bright stars shape the nebula's structure and trigger plenty of star formation within the nebula",
+  "0.66": "These pillars of gas are known as the Mistic Mountains of the Carina Nebula. Despite the image, these pillars are actually 3 light years in height. Newborn stars within the wider Nebula are influencing its shape, simultaneously triggering star formation.",
+  "1": "This particular nebula isn't even inside of the Milky Way galaxy but within a dwarf-galaxy called the Large Magellanic Clouds which orbits our Milky Way. This particular emission nebula is an HII region with intense star formation called the Tarantula Nebula for its resemblance with a tarantula, although I personally can't see it."
+}
+
+
+
 import * as THREE from 'three'
 
 const scene = new THREE.Scene()
@@ -110,9 +118,9 @@ function addLabel(text){
   return label
 }
 addObject('img/blank.jpg', 0, 12, 0, 20, "")
-addObject('img/orion.jpg', 1/3, 12, 0, 20, "Projects")
-addObject('img/carina.jpg', 2/3, 12, 0, 20, "Connect")
-addObject('img/tarantula.jpg', 1, 12, 0, 20, "Blog")
+addObject('img/orion.jpg', 1/3, 12, 3, 20, "Projects")
+addObject('img/carina.jpg', 2/3, 12, 3, 20, "Connect")
+addObject('img/tarantula.jpg', 1, 12, 3, 20, "Blog")
 
 let progress = 0;
 renderer.autoClear = false;
@@ -121,6 +129,7 @@ const aboutMe = document.getElementById("aboutMe");
 const projects = document.getElementById("projects");
 const connect = document.getElementById("connect");
 const blog = document.getElementById("blog");
+const stellarInfo = document.getElementById("stellarInfo");
 
 const stops = [0, 0.33, 0.66, 1]
 const snap = 0.09
@@ -152,6 +161,19 @@ function animate() {
   projects.classList.toggle("show", Math.abs(progress - projects.dataset.u) < 0.02);
   connect.classList.toggle("show", Math.abs(progress - connect.dataset.u) < 0.02);
   blog.classList.toggle("show", Math.abs(progress - blog.dataset.u) < 0.02);
+
+  if (Math.abs(progress - projects.dataset.u) < 0.02){
+    stellarInfo.style.opacity = 1;
+    stellarInfo.innerText = objectDesc[projects.dataset.u]
+  } else if (Math.abs(progress - connect.dataset.u) < 0.02){
+    stellarInfo.style.opacity = 1;
+    stellarInfo.innerText = objectDesc[connect.dataset.u]
+  } else if (Math.abs(progress - blog.dataset.u) < 0.02){
+    stellarInfo.style.opacity = 1;
+    stellarInfo.innerText = objectDesc[blog.dataset.u]
+  } else{
+    stellarInfo.style.opacity = 0;
+  }
   
 
   renderer.clear()
