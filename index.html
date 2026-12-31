@@ -5,6 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portfolio</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lekton:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+
     <!--Import Map for Three.js because just referencing "three" in import isn't enough-->
     <script type="importmap"> 
         { 
@@ -129,14 +134,33 @@
 </head>
     <body>
         <div id="threeJSScene"></div>
-        <div style="height: 400vh"></div>
+        <div style="height: 600vh"></div>
         <div id="aboutMe" data-u="0">
             <h1>Hi, I'm Jerry Du</h1>
-            <p>Stuff</p>
+            <p>Welcome to my site.</p>
         </div>
         <div id="projects" data-u="0.33">
-            <h2>About Me</h2>
-            <p>Stuff</p>
+            <h2>My Projects</h2>
+            <div id = "projectList">
+                <div class="projectItem" data-link="https://nba-sim-w-node-js.vercel.app/">
+                    <img src="projectIcon/nbaSim.jpg">
+                    <div class = "projectDesc">
+                        <h2>NBA Simulation</h2>
+                        <p>Ever wanted to see how certain NBA players play with others? Or wanted to simulate a season for yourself and see who becomes the 
+                            greatest?
+                        </p>
+                    </div>
+                </div>
+
+                <div class="projectItem" data-link="https://calendernu.vercel.app/">
+                    <img src="projectIcon/calenderApp.svg">
+                    <div class = "projectDesc">
+                        <h2>Calender App</h2>
+                        <p>Simple light-weight calender for tracking important dates and other nick-nacks
+                        </p>
+                    </div>
+                </div>
+            </div>
         </div>
         <div id="connect" data-u="0.66">
             <h2>Connect With Me</h2>
