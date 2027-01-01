@@ -102,7 +102,7 @@ function addLabel(text){
   const c = document.createElement("canvas")
   c.width = 512, c.height = 128
   const ctx = c.getContext('2d')
-  ctx.font = '48px Major Mono Display'
+  ctx.font = '48px Lekton'
   ctx.textAlign = 'center'
   ctx.textBaseline = 'middle'
   ctx.shadowColor = 'black'
@@ -117,10 +117,13 @@ function addLabel(text){
   label.renderOrder = 1
   return label
 }
+
+
+//OBJECTS
 addObject('img/blank.jpg', 0, 12, 0, 20, "")
-addObject('img/orion.jpg', 1/3, 12, 3, 20, "Projects")
-addObject('img/carina.jpg', 2/3, 12, 3, 20, "Connect")
-addObject('img/tarantula.jpg', 1, 12, 3, 20, "Blog")
+addObject('img/orion.jpg', 1/3, 12.5, 3, 20, "Projects")
+addObject('img/carina.jpg', 2/3, 13, 3, 20, "Connect")
+addObject('img/tarantula.jpg', 1, 11, 3, 17, "Blog")
 
 let progress = 0;
 renderer.autoClear = false;
